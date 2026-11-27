@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa Natin Market: a feed for mappers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#F3F6F5;--ink:#12302F;--mute:#5E7270;--line:#DBE4E1;--teal:#2B7A78;--stake:#F2B705;--red:#E0245E;
+--ring:conic-gradient(from 200deg,#2B7A78,#F2B705,#2B7A78);--f:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:.95rem/1.45 var(--f)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:3px solid var(--stake);outline-offset:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--teal)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:470px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.5rem 1rem}
+.logo{font:1.6rem Pacifico,cursive;margin-right:auto;text-decoration:none;color:var(--ink)}
+.ico{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.on .ico{fill:var(--red);stroke:var(--red)}
+.sv.on .ico{fill:var(--ink)}
+main{max-width:470px;margin:0 auto;padding-bottom:3rem}
+.banner{margin:.7rem 1rem;padding:.5rem .8rem;background:var(--soft);border-left:4px solid var(--stake);font-size:.85rem}
+.stories{display:flex;gap:.9rem;overflow-x:auto;padding:.8rem 1rem;scrollbar-width:none}
+.st{flex:none;width:68px;text-align:center;font-size:.75rem}
+.st i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--line);padding:3px;margin-bottom:.2rem;font-style:normal}
+.st i b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);border:3px solid var(--bg);font-size:1.5rem}
+.st.on i{background:var(--ring)}
+.tabs{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:.6rem;font-weight:700;color:var(--mute);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.post{border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:.4rem}
+.ph{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem}
+.av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ring);color:#fff;font-weight:800;flex:none}
+.ph .who{flex:1;line-height:1.2}.ph small{color:var(--mute)}
+.pic{background:var(--soft);aspect-ratio:1;display:grid;place-items:center;border-block:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+.act{display:flex;align-items:center;gap:.9rem;padding:.6rem 1rem .2rem}
+.act .sp{flex:1}
+.chip{background:var(--ink);color:#fff;border-radius:6px;padding:.35rem .8rem;font-weight:700;text-decoration:none;font-size:.9rem}
+.chip:hover{background:var(--teal)}
+.pad{padding:0 1rem}
+.cap b{margin-right:.3rem}
+.muted{color:var(--mute)}
+.cm{margin:.15rem 0}
+.cm em{font-style:normal;font-size:.75rem;background:var(--soft);border-radius:4px;padding:0 .3rem;margin-left:.3rem;color:var(--mute)}
+.cf{display:flex;gap:.4rem;padding:.5rem 1rem 0;align-items:center}
+.cf input,.cf select{font:inherit;border:0;border-bottom:1px solid var(--line);padding:.35rem 0;background:none;color:var(--ink);min-width:0}
+.cf input{flex:1}
+.cf select{width:5.5rem;color:var(--mute)}
+.cf button{color:var(--teal);font-weight:800}
+.msg{margin:.5rem 1rem 0;background:var(--soft);padding:.5rem .8rem;border-radius:6px;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid button{aspect-ratio:1;background:var(--soft);position:relative;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid span{position:absolute;right:4px;bottom:4px;background:rgba(18,48,47,.85);color:#fff;border-radius:4px;font-size:.7rem;font-weight:700;padding:0 .35rem}
+.empty{text-align:center;padding:3rem 1rem;color:var(--mute)}
+dialog{border:0;border-radius:12px;padding:0;width:min(470px,calc(100% - 1.5rem));max-height:92vh;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dl{padding:1rem 1.2rem}
+.dl label{display:block;font-weight:700;margin:.7rem 0 .2rem;font-size:.85rem}
+.dl input,.dl select,.dl textarea{width:100%;font:inherit;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--bg)}
+.btn{background:var(--ink);color:#fff;border-radius:8px;padding:.55rem 1rem;font-weight:700}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.row{display:flex;gap:.6rem;align-items:center;margin-top:1rem;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="index.html">Mapa Natin</a>
+  <button id="add" aria-label="Upload a map"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
+</div></header>
+
+<main>
+  <p class="banner"><strong>Prototype:</strong> posts, likes, and comments are saved only in this browser. Sample posts are placeholders. See the README for what a live version needs.</p>
+  <nav class="stories" id="stories" aria-label="Categories"></nav>
+  <div class="tabs" role="tablist"><button class="on" data-t="feed">Feed</button><button data-t="grid">Grid</button><button data-t="saved">Saved</button></div>
+  <div id="view"></div>
+</main>
+
+<dialog id="pv"><div id="pvb"></div><div class="dl"><button class="btn alt" id="pvx">Close</button></div></dialog>
+
+<dialog id="up"><form class="dl" id="form">
+  <h2 style="margin:0">New map post</h2>
+  <label for="f-img">Map image</label><input id="f-img" type="file" accept="image/*" required>
+  <label for="f-title">Title</label><input id="f-title" required maxlength="80">
+  <label for="f-author">Your mapper handle</label><input id="f-author" required maxlength="30">
+  <label for="f-cat">Category</label><select id="f-cat"></select>
+  <label for="f-price">Price in pesos (0 for free)</label><input id="f-price" type="number" min="0" max="100000" value="0">
+  <label for="f-desc">Caption (area, data sources, date, tools)</label><textarea id="f-desc" required rows="3" maxlength="500"></textarea>
+  <div class="row"><button class="btn" type="submit">Share</button><button class="btn alt" type="button" id="upx">Cancel</button><span id="status" role="status"></span></div>
+</form></dialog>
+
+<script>
+(function(){
+  var CATS=[['Hazard','🌊'],['Boundary','📐'],['Land use','🌱'],['Templates','🧭'],['Other','🗺️']];
+  var $=function(i){return document.getElementById(i)};
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  function thumb(seed,hue){var s=seed,r=function(){s=(s*9301+49297)%233280;return s/233280},o='';
+    for(var i=0;i<6;i++){var x=r()*300,y=r()*300;o+='<polygon points="'+x+','+y+' '+(x+90+r()*60)+','+(y+10)+' '+(x+80+r()*50)+','+(y+80+r()*30)+' '+(x+10)+','+(y+70+r()*30)+'" fill="hsl('+(hue+i*12)+',45%,'+(60+r()*20)+'%)" stroke="#12302F" stroke-width="2"/>'}
+    for(var j=0;j<4;j++)o+='<path d="M0,'+r()*400+' Q200,'+r()*400+' 400,'+r()*400+'" stroke="#2B7A78" stroke-width="3" fill="none"/>';
+    return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#EAF2EE"/>'+o+'</svg>')}
+  var SAMPLES=[
+    {id:'s1',title:'Flood-prone streets',author:'sample.mapper',cat:'Hazard',price:0,desc:'Placeholder flood map post. Replace with real work.',img:thumb(11,170),t:4,likes:128,sample:1},
+    {id:'s2',title:'Lot boundary sketch plan',author:'sample.mapper',cat:'Boundary',price:150,desc:'Placeholder sketch plan with a price. Real boundaries need a licensed geodetic engineer.',img:thumb(23,40),t:3,likes:64,sample:1},
+    {id:'s3',title:'Evacuation routes',author:'sample.mapper',cat:'Hazard',price:0,desc:'Placeholder printable evacuation map for the barangay hall.',img:thumb(37,200),t:2,likes:93,sample:1},
+    {id:'s4',title:'QGIS print layout template',author:'sample.mapper',cat:'Templates',price:99,desc:'Placeholder layout template with title block, scale bar, and north arrow.',img:thumb(5,90),t:1,likes:41,sample:1}];
+  function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+  var mine=load('mn-maps',[]),cms=load('mn-comments',{}),liked=load('mn-liked',{}),saved=load('mn-saved',{}),tab='feed',cat='',open={};
+  var P={heart:'M12 21C5 16 2 12.5 2 8.8 2 6 4 4 6.500 4c1.900 0 3.800 1 5.500 3 1.700-2 3.600-3 5.500-3C20 4 22 6 22 8.800c0 3.700-3 7.200-10 12.200z',
+    chat:'M21 12a8 8 0 0 1-11.600 7.100L3 21l1.900-5.400A8 8 0 1 1 21 12z',mark:'M6 3h12v18l-6-4.500L6 21z',dots:'M5 12h.01M12 12h.01M19 12h.01'};
+  function ic(n){return '<svg class="ico" viewBox="0 0 24 24"><path d="'+P[n]+'"/></svg>'}
+  function all(){return mine.concat(SAMPLES)}
+  function list(){return all().filter(function(m){return (!cat||m.cat===cat)&&(tab!=='saved'||saved[m.id])}).sort(function(a,b){return b.t-a.t})}
+
+  function stories(){var s=$('stories');s.innerHTML='';
+    [['','🔎','All']].concat(CATS.map(function(c){return [c[0],c[1],c[0]]})).forEach(function(c){
+      var b=document.createElement('button');b.className='st'+(cat===c[0]?' on':'');b.setAttribute('aria-pressed',cat===c[0]);
+      b.innerHTML='<i><b>'+c[1]+'</b></i>'+c[2];b.onclick=function(){cat=c[0];stories();render()};s.appendChild(b)})}
+
+  function postEl(m){
+    var a=document.createElement('article'),cs=cms[m.id]||[],L=(m.likes||0)+(liked[m.id]?1:0),ex=open[m.id];
+    var shown=ex?cs:cs.slice(-2);
+    a.className='post';
+    a.innerHTML='<div class="ph"><span class="av">'+esc(m.author.charAt(0).toUpperCase())+'</span><div class="who"><b>'+esc(m.author)+'</b><br><small>'+esc(m.cat)+'</small></div>'+(m.sample?'':'<button class="del" aria-label="Delete this post">'+ic('dots')+'</button>')+'</div>'+
+    '<div class="pic"><img alt="'+esc(m.title)+'" src="'+m.img+'"></div>'+
+    '<div class="act"><button class="lk'+(liked[m.id]?' on':'')+'" aria-label="Like" aria-pressed="'+!!liked[m.id]+'">'+ic('heart')+'</button><button class="cb" aria-label="Comment">'+ic('chat')+'</button><span class="sp"></span>'+
+    '<span class="buy"></span><button class="sv'+(saved[m.id]?' on':'')+'" aria-label="Save" aria-pressed="'+!!saved[m.id]+'">'+ic('mark')+'</button></div>'+
+    '<div class="pad"><b>'+L+' likes</b></div>'+
+    '<div class="pad cap"><b>'+esc(m.author)+'</b>'+esc(m.title)+(m.sample?' <span class="muted">(sample)</span>':'')+'<br>'+esc(m.desc)+'</div>'+
+    '<div class="pad">'+(cs.length>2&&!ex?'<button class="muted more">View all '+cs.length+' comments</button>':'')+shown.map(function(c){return '<div class="cm"><b>'+esc(c.name)+'</b> '+esc(c.text)+'<em>'+esc(c.type)+'</em></div>'}).join('')+'</div>'+
+    '<div class="note"></div>'+
+    '<form class="cf"><input placeholder="Add feedback…" aria-label="Add a comment" maxlength="300" required><select aria-label="Comment type"><option>Feedback</option><option>Question</option><option>Tip</option></select><button type="submit">Post</button></form>';
+    var buy=a.querySelector('.buy'),c;
+    if(m.price){c=document.createElement('button');c.className='chip';c.textContent='Buy ₱'+m.price;
+      c.onclick=function(){a.querySelector('.note').innerHTML='<p class="msg">Checkout is not connected in this prototype. A live site would hand off to a payment provider such as PayMongo or GCash, then release the file.</p>'}}
+    else{c=document.createElement('a');c.className='chip';c.textContent='Download';c.href=m.img;c.download=m.title.replace(/\W+/g,'-')+(m.img.indexOf('svg')>-1?'.svg':'.jpg')}
+    buy.appendChild(c);
+    function re(){var n=postEl(m);a.replaceWith(n);return n}
+    function like(){liked[m.id]=!liked[m.id];save('mn-liked',liked);re()}
+    a.querySelector('.lk').onclick=like;
+    a.querySelector('.pic').ondblclick=function(){if(!liked[m.id])like()};
+    a.querySelector('.sv').onclick=function(){saved[m.id]=!saved[m.id];save('mn-saved',saved);if(tab==='saved'&&!saved[m.id]){render()}else re()};
+    a.querySelector('.cb').onclick=function(){a.querySelector('.cf input').focus()};
+    var mo=a.querySelector('.more');if(mo)mo.onclick=function(){open[m.id]=1;re()};
+    var d=a.querySelector('.del');if(d)d.onclick=function(){if(confirm('Delete this post from this browser?')){mine=mine.filter(function(x){return x.id!==m.id});save('mn-maps',mine);if($('pv').open)$('pv').close();render()}};
+    a.querySelector('.cf').onsubmit=function(e){e.preventDefault();
+      var h=localStorage.getItem('mn-handle');if(!h){h=(prompt('Pick a mapper handle for your comments')||'').trim();if(!h)return;try{localStorage.setItem('mn-handle',h)}catch(x){}}
+      var f=a.querySelector('.cf');(cms[m.id]=cms[m.id]||[]).push({name:h,type:f.querySelector('select').value,text:f.querySelector('input').value.trim()});
+      save('mn-comments',cms);open[m.id]=1;re()};
+    return a}
+
+  function render(){var v=$('view'),l=list();v.innerHTML='';
+    if(!l.length){v.innerHTML='<p class="empty">'+(tab==='saved'?'Nothing saved yet. Tap the bookmark on a post.':'No maps here yet. Tap + to share one.')+'</p>';return}
+    if(tab==='grid'){var g=document.createElement('div');g.className='grid';
+      l.forEach(function(m){var b=document.createElement('button');b.setAttribute('aria-label',m.title);b.innerHTML='<img alt="" src="'+m.img+'">'+(m.price?'<span>₱'+m.price+'</span>':'');
+        b.onclick=function(){$('pvb').innerHTML='';$('pvb').appendChild(postEl(m));$('pv').showModal()};g.appendChild(b)});v.appendChild(g)}
+    else l.forEach(function(m){v.appendChild(postEl(m))})}
+
+  document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});render()}});
+  $('pvx').onclick=function(){$('pv').close();render()};
+  CATS.forEach(function(c){$('f-cat').add(new Option(c[0],c[0]))});
+  $('add').onclick=function(){$('up').showModal()};$('upx').onclick=function(){$('up').close()};
+  function shrink(file,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+    var k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.onerror=function(){cb(null)};im.src=fr.result};fr.readAsDataURL(file)}
+  $('form').onsubmit=function(e){e.preventDefault();var f=$('f-img').files[0],st=$('status');if(!f)return;st.textContent='Processing…';
+    shrink(f,function(data){if(!data){st.textContent='Could not read that image.';return}
+      var m={id:'u'+Date.now(),title:$('f-title').value.trim(),author:$('f-author').value.trim(),cat:$('f-cat').value,price:Math.max(0,Math.round(+$('f-price').value||0)),desc:$('f-desc').value.trim(),img:data,t:Date.now(),likes:0};
+      mine.unshift(m);if(!save('mn-maps',mine)){mine.shift();st.textContent='Browser storage is full. Use a smaller image or delete a post.';return}
+      $('form').reset();st.textContent='';$('up').close();tab='feed';document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.t==='feed')});cat='';stories();render()})};
+  stories();render();
+})();
+</script>
+</body>
+</html>
